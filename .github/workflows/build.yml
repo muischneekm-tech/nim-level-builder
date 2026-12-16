@@ -63,6 +63,16 @@ jobs:
         run: |
           cmake --build build --config Release --parallel
 
+      - name: Package .geode
+        shell: bash
+        run: |
+          mkdir -p package
+          cp build/nim-level-builder.dll package/
+          cp project.yml package/
+          cd package
+          7z a ../nim-level-builder.geode nim-level-builder.dll project.yml
+          cd ..
+
       - name: Upload .geode artifact
         uses: actions/upload-artifact@v4
         with:
