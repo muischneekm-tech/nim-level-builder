@@ -9,17 +9,42 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/geode-sdk/geode-sdk:latest
+    runs-on: windows-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Build Geode mod
+      - name: Setup Geode CLI
+        uses: geode-sdk/cli/.github/actions/setup@main
+        with:
+          version: latest
+
+      - name: Install Geode SDK
+        shell: bash
         run: |
-          cmake -S . -B build -DGeode_DIR=/opt/geode/lib/cmake/Geode
-          cmake --build build --config Release
+          geode sdk install "${{ github.workspace }}/geode-sdk"
+          export GEODE_SDK="${{ github.workspace }}/geode-sdk"
+          echo "GEODE_SDK=$GEODE_SDK" >> $GITHUB_ENV
+          geode sdk update stable
+          geode sdk install-binaries --platform win
+
+      - name: Configure CMake
+        shell: bash
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=clang \
+            -DCMAKE_CXX_COMPILER=clang++ \
+            -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
+            -DGEODE_CODEGEN_CMAKE_ARGS="-DCMAKE_C_COMPILER=clang;-DCMAKE_CXX_COMPILER=clang++;-G Ninja" \
+            -DGEODE_DONT_INSTALL_MODS=ON \
+            -DGEODE_TARGET_PLATFORM=Win64 \
+            -DGEODE_DIR="${{ env.GEODE_SDK }}"
+
+      - name: Build
+        shell: bash
+        run: |
+          cmake --build build --config Release --parallel
 
       - name: Upload .geode artifact
         uses: actions/upload-artifact@v4
