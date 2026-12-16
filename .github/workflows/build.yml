@@ -21,14 +21,33 @@ jobs:
           echo "C:\Program Files\CMake\bin" >> $GITHUB_PATH
           echo "C:\Program Files\Ninja" >> $GITHUB_PATH
 
-      - name: Clone Geode SDK
+      - name: Setup Geode CLI
+        uses: geode-sdk/cli/.github/actions/setup@main
+        with:
+          version: latest
+
+      - name: Create dummy GD profile
         shell: bash
         run: |
-          git clone --depth 1 https://github.com/geode-sdk/geode.git "${{ github.workspace }}/geode-sdk"
+          mkdir -p "$GITHUB_WORKSPACE/dummy-gd"
+          echo '@echo off' > "$GITHUB_WORKSPACE/dummy-gd/GeometryDash.exe"
+          geode profile add --name dummy "$GITHUB_WORKSPACE/dummy-gd/GeometryDash.exe" win
+
+      - name: Install Geode SDK
+        shell: bash
+        run: |
+          geode sdk install "${{ github.workspace }}/geode-sdk"
+          export GEODE_SDK="${{ github.workspace }}/geode-sdk"
+          echo "GEODE_SDK=$GEODE_SDK" >> $GITHUB_ENV
+          geode sdk update stable
+          geode sdk install-binaries --platform win
+
+      - name: Verify SDK
+        shell: bash
+        run: |
           echo "SDK contents:"
-          ls -la "${{ github.workspace }}/geode-sdk/"
-          echo "Checking Geode.hpp:"
-          ls -la "${{ github.workspace }}/geode-sdk/loader/include/Geode/Geode.hpp"
+          ls -la "${{ github.workspace }}/geode-sdk/bin/6.1.0/" 2>/dev/null || echo "No bin/6.1.0 dir"
+          ls -la "${{ github.workspace }}/geode-sdk/" | head -20
 
       - name: Configure CMake
         shell: bash
@@ -41,7 +60,7 @@ jobs:
             -DGEODE_CODEGEN_CMAKE_ARGS="-DCMAKE_C_COMPILER=clang;-DCMAKE_CXX_COMPILER=clang++;-G Ninja" \
             -DGEODE_DONT_INSTALL_MODS=ON \
             -DGEODE_TARGET_PLATFORM=Win64 \
-            -DGEODE_DIR="${{ github.workspace }}/geode-sdk"
+            -DGEODE_DIR="${{ env.GEODE_SDK }}"
 
       - name: Build
         shell: bash
