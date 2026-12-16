@@ -14,19 +14,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Geode CLI
-        uses: geode-sdk/cli/.github/actions/setup@main
-        with:
-          version: latest
-
-      - name: Install Geode SDK
+      - name: Install CMake and Ninja
         shell: bash
         run: |
-          geode sdk install "${{ github.workspace }}/geode-sdk"
-          export GEODE_SDK="${{ github.workspace }}/geode-sdk"
-          echo "GEODE_SDK=$GEODE_SDK" >> $GITHUB_ENV
-          geode sdk update stable
-          geode sdk install-binaries --platform win
+          choco install cmake ninja -y || true
+          echo "C:\Program Files\CMake\bin" >> $GITHUB_PATH
+          echo "C:\Program Files\Ninja" >> $GITHUB_PATH
+
+      - name: Clone Geode SDK
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/geode-sdk/geode.git "${{ github.workspace }}/geode-sdk"
+          cd "${{ github.workspace }}/geode-sdk"
+          git submodule update --init --recursive --depth 1 2>/dev/null || true
 
       - name: Configure CMake
         shell: bash
@@ -39,7 +39,7 @@ jobs:
             -DGEODE_CODEGEN_CMAKE_ARGS="-DCMAKE_C_COMPILER=clang;-DCMAKE_CXX_COMPILER=clang++;-G Ninja" \
             -DGEODE_DONT_INSTALL_MODS=ON \
             -DGEODE_TARGET_PLATFORM=Win64 \
-            -DGEODE_DIR="${{ env.GEODE_SDK }}"
+            -DGEODE_DIR="${{ github.workspace }}/geode-sdk"
 
       - name: Build
         shell: bash
