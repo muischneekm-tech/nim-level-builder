@@ -10,15 +10,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/geode-sdk/geode-sdk:latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Build Geode mod
-        uses: geode-sdk/build-geode-mod@v2
-        with:
-          geode-version: 4.0.0
-          gd-version: 2.2
+        run: |
+          cmake -S . -B build -DGeode_DIR=/opt/geode/lib/cmake/Geode
+          cmake --build build --config Release
 
       - name: Upload .geode artifact
         uses: actions/upload-artifact@v4
