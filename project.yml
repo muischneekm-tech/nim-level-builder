@@ -2,7 +2,7 @@ name: nim-level-builder
 version: 1.0.0
 description: Generate Geometry Dash levels with NVIDIA NIM
 author: You
-geode: 2.0
+geode: 6.1.0
 gd: 2.2
 dependencies:
   - geode.node-ids
