@@ -1,0 +1,9 @@
+build/
+*.dll
+*.exe
+*.obj
+*.pdb
+.idea/
+.vscode/
+*.log
+.DS_Store

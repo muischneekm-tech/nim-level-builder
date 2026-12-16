@@ -1,3 +1,0 @@
-C:/Users/S.5895/OneDrive - Schule Zollikon/Bilder/Dokumente/Default Project/geode-nim-level-builder/build/CMakeFiles/nim-level-builder.dir
-C:/Users/S.5895/OneDrive - Schule Zollikon/Bilder/Dokumente/Default Project/geode-nim-level-builder/build/CMakeFiles/edit_cache.dir
-C:/Users/S.5895/OneDrive - Schule Zollikon/Bilder/Dokumente/Default Project/geode-nim-level-builder/build/CMakeFiles/rebuild_cache.dir
