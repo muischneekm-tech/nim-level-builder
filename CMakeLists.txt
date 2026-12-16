@@ -84,7 +84,7 @@ message(STATUS "Using Geode library: ${GEODE_LIB}")
 target_link_libraries(nim-level-builder PRIVATE "${GEODE_LIB}")
 
 if(WIN32)
-  target_link_libraries(nim-level-builder PRIVATE ws2_32 crypt32)
+  target_link_libraries(nim-level-builder PRIVATE ws2_32 crypt32 winhttp)
 elseif(APPLE)
   target_link_libraries(nim-level-builder PRIVATE -framework Cocoa -framework IOKit)
 endif()
