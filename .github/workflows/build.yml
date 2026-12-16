@@ -1,0 +1,29 @@
+name: Build nim-level-builder (NVIDIA NIM Level Generator)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@v1
+        with:
+          geode-version: 4.0.0
+          gd-version: 2.2
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nim-level-builder
+          path: |
+            *.geode
+          retention-days: 30
