@@ -4,10 +4,10 @@
 
 namespace nim {
 
-class LevelGeneratorPopup : public geode::FLAlertLayer {
+class LevelGeneratorPopup : public FLAlertLayer {
 public:
     static LevelGeneratorPopup* create();
-    bool init() override;
+    bool init();
 };
 
 } // namespace nim
