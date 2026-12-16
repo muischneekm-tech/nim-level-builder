@@ -37,7 +37,7 @@ set(GEODE_COCOS_INCLUDE_DIR "${GEODE_DIR}/loader/include/Geode/cocos/include")
 set(GEODE_STD23_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 set(GEODE_LIB_DIR "${GEODE_DIR}/bin/6.1.0")
 
-include_directories(${GEODE_INCLUDE_DIR} ${GEODE_COCOS_INCLUDE_DIR} ${GEODE_STD23_INCLUDE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/include)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${GEODE_INCLUDE_DIR} ${GEODE_COCOS_INCLUDE_DIR} ${GEODE_STD23_INCLUDE_DIR})
 
 # ---------------------------------------------------------------------------
 # Sources
