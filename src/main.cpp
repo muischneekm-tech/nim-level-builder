@@ -1,4 +1,4 @@
-#include <geode.hpp>
+#include <Geode/Geode.hpp>
 #include <Geode/loader/Event.hpp>
 
 #include "NIMClient.h"

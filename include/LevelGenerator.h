@@ -1,6 +1,6 @@
 #pragma once
 
-#include <geode.hpp>
+#include <Geode/Geode.hpp>
 
 namespace nim {
 
