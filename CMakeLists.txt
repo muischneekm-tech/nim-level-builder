@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(nim-level-builder LANGUAGES C CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -34,7 +34,7 @@ message(STATUS "Using Geode SDK at: ${GEODE_DIR}")
 
 set(GEODE_INCLUDE_DIR "${GEODE_DIR}/loader/include")
 set(GEODE_COCOS_INCLUDE_DIR "${GEODE_DIR}/loader/include/Geode/cocos/include")
-set(GEODE_STD23_INCLUDE_DIR "${GEODE_DIR}/loader/include")
+set(GEODE_STD23_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 set(GEODE_LIB_DIR "${GEODE_DIR}/bin/6.1.0")
 
 include_directories(${GEODE_INCLUDE_DIR} ${GEODE_COCOS_INCLUDE_DIR} ${GEODE_STD23_INCLUDE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/include)
