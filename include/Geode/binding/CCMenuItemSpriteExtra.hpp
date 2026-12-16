@@ -1,21 +1,14 @@
 #pragma once
 
-#include <Geode/Geode.hpp>
-
 namespace geode {
 
-class CCMenuItemSpriteExtra : public CCObject {
+class CCMenuItemSpriteExtra : public CCNode {
 public:
-    static CCMenuItemSpriteExtra* create(CCObject* target, SEL_MenuHandler selector);
-    static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCObject* target, SEL_MenuHandler selector);
-    static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCNode* selectedImage, CCObject* target, SEL_MenuHandler selector);
-    
-    void setPosition(const CCPoint& pos);
-    CCPoint getPosition() const;
+    static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCObject* target, void* selector);
+    void setPosition(float x, float y);
     void setScale(float scale);
-    float getScale() const;
     void setTarget(CCObject* target);
-    void setSelector(SEL_MenuHandler selector);
+    void setSelector(void* selector);
 };
 
 } // namespace geode

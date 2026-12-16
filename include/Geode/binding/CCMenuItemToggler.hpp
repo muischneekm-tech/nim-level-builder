@@ -6,7 +6,7 @@ namespace geode {
 
 class CCMenuItemToggler : public CCMenuItemSpriteExtra {
 public:
-    static CCMenuItemToggler* create(CCNode* normalImage, CCObject* target, SEL_MenuHandler selector);
+    static CCMenuItemToggler* create(CCNode* normalImage, CCObject* target, void* selector);
     void setToggled(bool toggled);
     bool getToggled() const;
 };
