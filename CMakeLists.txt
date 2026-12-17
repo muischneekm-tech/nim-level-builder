@@ -17,7 +17,7 @@ endif()
 set(GEODE_INCLUDE_DIR "${GEODE_DIR}/loader/include")
 set(GEODE_LIB_DIR "${GEODE_DIR}/bin/6.1.0")
 
-include_directories(${GEODE_INCLUDE_DIR} ${GEODE_INCLUDE_DIR}/Geode/cocos/include)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${GEODE_INCLUDE_DIR} ${GEODE_INCLUDE_DIR}/Geode/cocos/include)
 
 # Sources
 set(SOURCES
