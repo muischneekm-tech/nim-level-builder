@@ -2,8 +2,6 @@
 
 using namespace geode;
 
-namespace nim {
-
 class NIMLevelBuilderMod : public geode::Mod {
 public:
     bool onLoad() override {
@@ -12,6 +10,4 @@ public:
     }
 };
 
-}
-
-GEODE_DEFINE_MODULE(nim::NIMLevelBuilderMod)
+GEODE_DEFINE_MODULE(NIMLevelBuilderMod)

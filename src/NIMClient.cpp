@@ -1,8 +1,10 @@
 #include "NIMClient.h"
 
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <sstream>
+#include <string>
 #include <iostream>
 
 #ifdef _WIN32

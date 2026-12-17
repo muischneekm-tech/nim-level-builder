@@ -51,7 +51,7 @@ set(SOURCES
 
 add_library(nim-level-builder SHARED ${SOURCES})
 
-target_compile_definitions(nim-level-builder PRIVATE GEODE_STATIC)
+target_compile_definitions(nim-level-builder PRIVATE)
 
 if(MSVC)
   target_compile_options(nim-level-builder PRIVATE /EHsc /W4 /permissive-)
