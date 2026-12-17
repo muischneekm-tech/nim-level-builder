@@ -1,6 +1,9 @@
 #pragma once
 
 #include <string>
+#include <functional>
+#include <vector>
+#include <map>
 
 namespace geode {
 
@@ -23,6 +26,8 @@ public:
     void setPosition(float x, float y) {}
     void setScale(float s) {}
     void addChild(CCNode* child) {}
+    void setVisible(bool v) {}
+    bool isVisible() const { return true; }
 };
 
 class CCSize {
@@ -31,29 +36,58 @@ public:
     CCSize(float w = 0, float h = 0) : width(w), height(h) {}
 };
 
+class CCPoint {
+public:
+    float x = 0, y = 0;
+    CCPoint(float x = 0, float y = 0) : x(x), y(y) {}
+};
+
+class CCScene : public CCNode {
+public:
+    static CCScene* create() { return new CCScene(); }
+};
+
 class CCDirector {
 public:
     static CCDirector* sharedDirector() { return new CCDirector(); }
+    CCScene* getRunningScene() { return new CCScene(); }
+    CCSize getWinSize() { return CCSize(800, 600); }
+    void pushScene(CCScene* scene) {}
 };
 
 class CCMenu : public CCNode {
 public:
     static CCMenu* create() { return new CCMenu(); }
+    static CCMenu* create(CCNode* item) { return new CCMenu(); }
+    void addChild(CCNode* child) {}
+};
+
+class CCMenuItem : public CCNode {
+public:
+    static CCMenuItem* create(CCObject* target, void* selector) { return new CCMenuItem(); }
 };
 
 class CCMenuItemSpriteExtra : public CCNode {
 public:
     static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCObject* target, void* selector) { return new CCMenuItemSpriteExtra(); }
+    static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCNode* selectedImage, CCObject* target, void* selector) { return new CCMenuItemSpriteExtra(); }
+    void setPosition(float x, float y) {}
+    void setScale(float scale) {}
+    void setTarget(CCObject* target) {}
+    void setSelector(void* selector) {}
 };
 
 class CCMenuItemToggler : public CCMenuItemSpriteExtra {
 public:
     static CCMenuItemToggler* create(CCNode* normalImage, CCObject* target, void* selector) { return new CCMenuItemToggler(); }
+    void setToggled(bool toggled) {}
+    bool getToggled() const { return false; }
 };
 
 class ButtonSprite : public CCNode {
 public:
     static ButtonSprite* create(const std::string& text) { return new ButtonSprite(); }
+    static ButtonSprite* create(const std::string& text, float scale) { return new ButtonSprite(); }
 };
 
 class Button : public CCNode {
@@ -76,15 +110,34 @@ public:
     std::string getString() const { return ""; }
 };
 
+class Menu : public CCNode {
+public:
+    static Menu* create() { return new Menu(); }
+    void addChild(CCNode* child) {}
+};
+
+class Layer : public CCNode {
+public:
+    static Layer* create() { return new Layer(); }
+};
+
+class Scene : public Layer {
+public:
+    static Scene* create() { return new Scene(); }
+};
+
 class Loader {
 public:
     static Loader* get() { return new Loader(); }
+    template<typename T> T* get() { return nullptr; }
 };
 
 template<typename T>
 class Hook {
 public:
     static T* create(void* addr, T detour) { return nullptr; }
+    void enable() {}
+    void disable() {}
 };
 
 template<typename T>
