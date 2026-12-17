@@ -128,6 +128,7 @@ public:
 template<typename T>
 using Ref = T*;
 
+// Mod class
 class Mod {
 public:
     virtual ~Mod() {}
@@ -136,6 +137,7 @@ public:
     template<typename T> void setSavedValue(const std::string& key, T value) {}
 };
 
+// Module macro
 #define GEODE_DEFINE_MODULE(CLASS) \
     namespace geode { \
         inline Mod* createMod() { return new CLASS(); } \
