@@ -31,16 +31,9 @@ public:
     CCSize(float w = 0, float h = 0) : width(w), height(h) {}
 };
 
-class CCScene : public CCNode {
-public:
-    static CCScene* create() { return new CCScene(); }
-};
-
 class CCDirector {
 public:
     static CCDirector* sharedDirector() { return new CCDirector(); }
-    CCScene* getRunningScene() { return new CCScene(); }
-    CCSize getWinSize() { return CCSize(0, 0); }
 };
 
 class CCMenu : public CCNode {
@@ -51,18 +44,11 @@ public:
 class CCMenuItemSpriteExtra : public CCNode {
 public:
     static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCObject* target, void* selector) { return new CCMenuItemSpriteExtra(); }
-    static CCMenuItemSpriteExtra* create(CCNode* normalImage, CCNode* selectedImage, CCObject* target, void* selector) { return new CCMenuItemSpriteExtra(); }
-    void setPosition(float x, float y) {}
-    void setScale(float scale) {}
-    void setTarget(CCObject* target) {}
-    void setSelector(void* selector) {}
 };
 
 class CCMenuItemToggler : public CCMenuItemSpriteExtra {
 public:
     static CCMenuItemToggler* create(CCNode* normalImage, CCObject* target, void* selector) { return new CCMenuItemToggler(); }
-    void setToggled(bool toggled) {}
-    bool getToggled() const { return false; }
 };
 
 class ButtonSprite : public CCNode {
@@ -90,34 +76,15 @@ public:
     std::string getString() const { return ""; }
 };
 
-class Menu : public CCNode {
-public:
-    static Menu* create() { return new Menu(); }
-    void addChild(CCNode* child) {}
-};
-
-class Layer : public CCNode {
-public:
-    static Layer* create() { return new Layer(); }
-};
-
-class Scene : public Layer {
-public:
-    static Scene* create() { return new Scene(); }
-};
-
 class Loader {
 public:
     static Loader* get() { return new Loader(); }
-    template<typename T> T* get() { return nullptr; }
 };
 
 template<typename T>
 class Hook {
 public:
     static T* create(void* addr, T detour) { return nullptr; }
-    void enable() {}
-    void disable() {}
 };
 
 template<typename T>
@@ -129,7 +96,6 @@ public:
 template<typename T>
 using Ref = T*;
 
-// Mod class
 class Mod {
 public:
     virtual ~Mod() {}
@@ -138,7 +104,6 @@ public:
     template<typename T> void setSavedValue(const std::string& key, T value) {}
 };
 
-// Module macro
 #define GEODE_DEFINE_MODULE(CLASS) \
     namespace geode { \
         inline Mod* createMod() { return new CLASS(); } \

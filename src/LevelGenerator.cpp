@@ -8,7 +8,6 @@ namespace nim {
 LevelGeneratorPopup* LevelGeneratorPopup::create() {
     auto ret = new LevelGeneratorPopup();
     if (ret->init()) {
-        ret->autorelease();
         return ret;
     }
     delete ret;
