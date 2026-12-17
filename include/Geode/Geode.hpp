@@ -4,12 +4,14 @@
 
 namespace geode {
 
+// Logging
 namespace log {
     inline void info(const std::string& msg) {}
     inline void warn(const std::string& msg) {}
     inline void error(const std::string& msg) {}
 }
 
+// Base classes
 class CCObject {
 public:
     virtual ~CCObject() {}
