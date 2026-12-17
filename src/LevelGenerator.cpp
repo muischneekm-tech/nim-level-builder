@@ -8,6 +8,7 @@ namespace nim {
 LevelGeneratorPopup* LevelGeneratorPopup::create() {
     auto ret = new LevelGeneratorPopup();
     if (ret->init()) {
+        ret->autorelease();
         return ret;
     }
     delete ret;
@@ -15,12 +16,11 @@ LevelGeneratorPopup* LevelGeneratorPopup::create() {
 }
 
 bool LevelGeneratorPopup::init() {
-    if (!FLAlertLayer::init(
-            nullptr,
+    if (!FLAlertLayer::create(
             nullptr,
             "NIM Level Builder",
             "Close",
-            "",
+            "OK",
             "NVIDIA NIM Level Builder\nConfigure your API key in mod settings."
         )) {
         return false;
