@@ -4,14 +4,12 @@
 
 namespace geode {
 
-// Logging
 namespace log {
     inline void info(const std::string& msg) {}
     inline void warn(const std::string& msg) {}
     inline void error(const std::string& msg) {}
 }
 
-// Base classes
 class CCObject {
 public:
     virtual ~CCObject() {}
@@ -128,7 +126,6 @@ public:
 template<typename T>
 using Ref = T*;
 
-// Mod class
 class Mod {
 public:
     virtual ~Mod() {}
@@ -137,7 +134,6 @@ public:
     template<typename T> void setSavedValue(const std::string& key, T value) {}
 };
 
-// Module macro
 #define GEODE_DEFINE_MODULE(CLASS) \
     namespace geode { \
         inline Mod* createMod() { return new CLASS(); } \
