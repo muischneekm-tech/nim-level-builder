@@ -5,7 +5,6 @@
 #include <map>
 #include <optional>
 #include <cstdint>
-#include <Geode/Geode.hpp>
 
 namespace nim {
 
