@@ -10,11 +10,14 @@ if(DEFINED ENV{GEODE_DIR})
   set(GEODE_DIR "$ENV{GEODE_DIR}")
 endif()
 
-if(NOT DEFINED GEODE_DIR OR NOT EXISTS "${GEODE_DIR}/include/Geode/Geode.hpp")
+if(NOT DEFINED GEODE_DIR OR NOT EXISTS "${GEODE_DIR}/loader/include/Geode/Geode.hpp")
   message(FATAL_ERROR "Geode SDK not found. Set GEODE_DIR environment variable.")
 endif()
 
-include_directories(${GEODE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/src)
+set(GEODE_INCLUDE_DIR "${GEODE_DIR}/loader/include")
+set(GEODE_LIB_DIR "${GEODE_DIR}/bin/6.1.0")
+
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${GEODE_INCLUDE_DIR})
 
 # Sources
 set(SOURCES
@@ -26,7 +29,7 @@ set(SOURCES
 
 add_library(nim-level-builder SHARED ${SOURCES})
 
-target_link_libraries(nim-level-builder PRIVATE "${GEODE_DIR}/lib/Geode.lib")
+target_link_libraries(nim-level-builder PRIVATE "${GEODE_LIB_DIR}/Geode.lib")
 
 if(WIN32)
   target_link_libraries(nim-level-builder PRIVATE ws2_32 crypt32 winhttp)
