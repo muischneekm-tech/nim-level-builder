@@ -26,7 +26,7 @@ CompletionResult NIMClient::generateLevelDesign(const std::string& prompt, int m
     body += "\"temperature\":1.0,\"stream\":false}";
 
     // Send HTTP request
-    auto resp = m_http.postJson(m_cfg.endpoint, body.str());
+    auto resp = m_http.postJson(m_cfg.endpoint, body);
 
     if (resp.statusCode == 0 && !resp.error.empty()) {
         result.error = resp.error;

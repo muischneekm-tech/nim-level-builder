@@ -8,7 +8,6 @@ namespace nim {
 LevelGeneratorPopup* LevelGeneratorPopup::create() {
     auto ret = new LevelGeneratorPopup();
     if (ret->init()) {
-        ret->autorelease();
         return ret;
     }
     delete ret;
@@ -17,6 +16,7 @@ LevelGeneratorPopup* LevelGeneratorPopup::create() {
 
 bool LevelGeneratorPopup::init() {
     if (!FLAlertLayer::create(
+            nullptr,
             nullptr,
             "NIM Level Builder",
             "Close",
