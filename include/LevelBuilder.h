@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Geode/Geode.hpp>
+#include <geode/Geode.hpp>
 #include <string>
 #include <vector>
 #include <optional>

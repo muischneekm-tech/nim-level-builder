@@ -1,5 +1,12 @@
 #pragma once
 
+#include <Geode/Geode.hpp>
+#include <string>
+#include <vector>
+#include <map>
+#include <optional>
+#include <cstdint>
+
 namespace nim {
 
 struct ChatMessage {
