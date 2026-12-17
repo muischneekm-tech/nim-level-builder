@@ -25,13 +25,6 @@ public:
     void addChild(CCNode* child) {}
 };
 
-class CCDirector {
-public:
-    static CCDirector* sharedDirector() { return new CCDirector(); }
-    CCScene* getRunningScene() { return new CCScene(); }
-    CCSize getWinSize() { return CCSize(0, 0); }
-};
-
 class CCSize {
 public:
     float width = 0, height = 0;
@@ -41,6 +34,13 @@ public:
 class CCScene : public CCNode {
 public:
     static CCScene* create() { return new CCScene(); }
+};
+
+class CCDirector {
+public:
+    static CCDirector* sharedDirector() { return new CCDirector(); }
+    CCScene* getRunningScene() { return new CCScene(); }
+    CCSize getWinSize() { return CCSize(0, 0); }
 };
 
 class CCMenu : public CCNode {
