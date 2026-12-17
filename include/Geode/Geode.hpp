@@ -90,6 +90,21 @@ public:
     std::string getString() const { return ""; }
 };
 
+class Menu : public CCNode {
+public:
+    static Menu* create() { return new Menu(); }
+};
+
+class Layer : public CCNode {
+public:
+    static Layer* create() { return new Layer(); }
+};
+
+class Scene : public Layer {
+public:
+    static Scene* create() { return new Scene(); }
+};
+
 class Loader {
 public:
     static Loader* get() { return new Loader(); }
