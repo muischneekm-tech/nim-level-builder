@@ -62,7 +62,7 @@ CompletionResult NIMClient::parseCompletion(const std::string& body) {
     return result;
 }
 
-std::string nim::NIMClient::jsonEscape(const std::string& s) {
+std::string NIMClient::jsonEscape(const std::string& s) {
     std::string out;
     out.reserve(s.size() + 8);
     for (char c : s) {

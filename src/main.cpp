@@ -1,4 +1,4 @@
-#include <Geode/Geode.hpp>
+#include <geode/geode.hpp>
 
 using namespace geode;
 
