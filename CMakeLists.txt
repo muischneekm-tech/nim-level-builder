@@ -15,16 +15,16 @@ if(NOT DEFINED GEODE_DIR OR NOT EXISTS "${GEODE_DIR}/loader/include/Geode/Geode.
 endif()
 
 set(GEODE_INCLUDE_DIR "${GEODE_DIR}/loader/include")
-set(GEODE_LIB_DIR "${GEODE_DIR}/bin/6.1.0")
+set(GEODE_LIB_DIR "${GEODE_DIR}/lib/6.1.0")
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include ${GEODE_INCLUDE_DIR} ${GEODE_INCLUDE_DIR}/Geode/cocos/include)
 
 # Sources
 set(SOURCES
-    src/main.cpp
-    src/NIMClient.cpp
-    src/LevelBuilder.cpp
-    src/LevelGenerator.cpp
+  src/main.cpp
+  src/NIMClient.cpp
+  src/LevelBuilder.cpp
+  src/LevelGenerator.cpp
 )
 
 add_library(nim-level-builder SHARED ${SOURCES})
