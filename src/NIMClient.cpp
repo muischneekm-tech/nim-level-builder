@@ -19,11 +19,13 @@ void NIMClient::setModel(std::string model) { m_cfg.model = std::move(model); }
 CompletionResult NIMClient::generateLevelDesign(const std::string& prompt, int maxTokens, double temperature) {
     CompletionResult result;
 
+    // Build JSON payload
     std::string body = "{\"model\":\"" + jsonEscape(m_cfg.model) + "\",";
     body += "\"messages\":[{\"role\":\"user\",\"content\":\"" + jsonEscape(prompt) + "\"}],";
     body += "\"max_tokens\":" + std::to_string(maxTokens) + ",";
     body += "\"temperature\":1.0,\"stream\":false}";
 
+    // Send HTTP request
     auto resp = m_http.postJson(m_cfg.endpoint, body);
 
     if (resp.statusCode == 0 && !resp.error.empty()) {
@@ -38,6 +40,7 @@ CompletionResult NIMClient::generateLevelDesign(const std::string& prompt, int m
 CompletionResult NIMClient::parseCompletion(const std::string& body) {
     CompletionResult result;
 
+    // Very simple JSON parser - find "content":"..." in choices[0]
     size_t pos = body.find("\"content\"");
     if (pos != std::string::npos) {
         size_t colon = body.find(':', pos);
@@ -62,7 +65,7 @@ CompletionResult NIMClient::parseCompletion(const std::string& body) {
     return result;
 }
 
-std::string NIMClient::jsonEscape(const std::string& s) {
+std::string nim::NIMClient::jsonEscape(const std::string& s) {
     std::string out;
     out.reserve(s.size() + 8);
     for (char c : s) {
