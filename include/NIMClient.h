@@ -24,7 +24,7 @@ struct CompletionResult {
 struct ClientConfig {
     std::string baseUrl = "https://integrate.api.nvidia.com";
     std::string apiKey;
-    std::string model = "nvidia/nemotron-4-340b-instruct";
+    std::string model = "nvidia/nemotron-3.5-super-vl-120b-a12b";
     std::string endpoint;
     int timeoutMs = 60000;
     bool selfHosted = false;
